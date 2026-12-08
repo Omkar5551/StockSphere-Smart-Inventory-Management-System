@@ -1,0 +1,5005 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockSphere | Inventory Dashboard</title>
+
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+
+          rel="stylesheet">
+
+
+
+    <style>
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+:root {
+    /* Main surfaces */
+    --bg: #f8fafc;
+    --sidebar: #11152b;
+    --card: #ffffff;
+
+    /* Brand colors */
+    --primary: #6d5ce7;
+    --primary-dark: #5544cc;
+
+    /* Text */
+    --text: #1e293b;
+    --muted: #64748b;
+
+    /* Borders and status colors */
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --orange: #f59e0b;
+
+    /* Soft shadows */
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+
+body {
+
+    background:
+
+        radial-gradient(ellipse at 75% 0%, #eceaff 0%, transparent 36%),
+
+        var(--bg);
+
+    font-family: 'Inter', sans-serif;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+}
+
+
+
+/* Sidebar */
+
+.sidebar {
+
+    background: linear-gradient(175deg, #171b38 0%, #101326 100%);
+
+    color: white;
+
+    min-height: 100vh;
+
+    padding: 30px 20px;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+
+.sidebar::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+
+    height: 220px;
+
+    border-radius: 50%;
+
+    background: rgba(118, 100, 245, 0.13);
+
+    filter: blur(55px);
+
+    top: 100px;
+
+    left: -100px;
+
+    pointer-events: none;
+
+}
+
+
+
+.brand {
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 42px;
+
+    position: relative;
+
+}
+
+
+
+.brand i {
+
+    color: #a89cff;
+
+    margin-right: 7px;
+
+}
+
+
+
+.brand span {
+
+    color: #a89cff;
+
+}
+
+
+
+.sidebar .text-uppercase {
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: #727895 !important;
+
+    margin-bottom: 13px;
+
+}
+
+
+
+.nav-link {
+
+    position: relative;
+
+    color: #a9aec9;
+
+    padding: 13px 15px;
+
+    border-radius: 11px;
+
+    margin-bottom: 8px;
+
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+
+}
+
+
+
+.nav-link i {
+
+    font-size: 17px;
+
+    vertical-align: -2px;
+
+}
+
+
+
+.nav-link.active {
+
+    color: white;
+
+    background: linear-gradient(110deg, #7664f5, #6652e8);
+
+    box-shadow: 0 7px 20px rgba(118, 100, 245, 0.3);
+
+}
+
+
+
+.nav-link:hover {
+
+    color: white;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    transform: translateX(3px);
+
+}
+
+
+
+.nav-link.active:hover {
+
+    background: linear-gradient(110deg, #7664f5, #6652e8);
+
+}
+
+
+
+.sidebar .mt-5 {
+
+    position: relative;
+
+    font-size: 10px !important;
+
+    letter-spacing: 0.5px;
+
+    line-height: 1.9;
+
+}
+
+
+
+/* Main workspace */
+
+.main-content {
+
+    padding: 36px;
+
+    min-width: 0;
+
+}
+
+
+
+.main-content h2 {
+
+    font-size: clamp(24px, 2.3vw, 32px);
+
+    letter-spacing: -1.2px;
+
+    color: #202440;
+
+}
+
+
+
+.main-content h5 {
+
+    letter-spacing: -0.4px;
+
+}
+
+
+
+.main-content p.text-secondary {
+
+    color: var(--muted) !important;
+
+    line-height: 1.7;
+
+}
+
+
+
+.main-content .mb-4 > .d-flex {
+
+    margin-bottom: 30px !important;
+
+}
+
+
+
+.primary-btn {
+
+    background: linear-gradient(120deg, #7664f5, #6551e7);
+
+    color: white;
+
+    border: 0;
+
+    border-radius: 11px;
+
+    padding: 12px 18px;
+
+    font-family: inherit;
+
+    font-weight: 600;
+
+    box-shadow: 0 6px 16px rgba(118, 100, 245, 0.2);
+
+    transition: all 0.25s ease;
+
+}
+
+
+
+.primary-btn:hover {
+
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 23px rgba(118, 100, 245, 0.3);
+
+}
+
+
+
+/* Summary cards */
+
+.stat-card {
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 1px solid rgba(230, 232, 246, 0.85);
+
+    border-radius: 19px;
+
+    padding: 24px;
+
+    box-shadow: var(--shadow);
+
+    height: 100%;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    animation: appear 0.55s ease both;
+
+}
+
+
+
+.stat-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    height: 3px;
+
+    left: 0;
+
+    right: 0;
+
+    top: 0;
+
+    background: linear-gradient(90deg, #7664f5, #b7adff);
+
+    opacity: 0;
+
+    transition: opacity 0.25s ease;
+
+}
+
+
+
+.stat-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 16px 38px rgba(37, 42, 85, 0.10);
+
+}
+
+
+
+.stat-card:hover::after {
+
+    opacity: 1;
+
+}
+
+
+
+.stat-card p {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.1px;
+
+}
+
+
+
+.stat-card h2 {
+
+    font-size: 30px;
+
+    font-weight: 800;
+
+    letter-spacing: -1.2px;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+.stat-card small {
+
+    font-size: 11px;
+
+    color: var(--muted) !important;
+
+}
+
+
+
+.stat-icon {
+
+    width: 49px;
+
+    height: 49px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 15px;
+
+    font-size: 21px;
+
+    flex-shrink: 0;
+
+}
+
+
+
+.stat-icon.bg-primary-subtle {
+
+    background: #eeebff !important;
+
+    color: #7664f5 !important;
+
+}
+
+
+
+.stat-icon.bg-success-subtle {
+
+    background: #e0f8ee !important;
+
+    color: #18a876 !important;
+
+}
+
+
+
+.stat-icon.bg-warning-subtle {
+
+    background: #fff2d9 !important;
+
+    color: #d68b0b !important;
+
+}
+
+
+
+.stat-icon.bg-info-subtle {
+
+    background: #e0f4ff !important;
+
+    color: #2395d1 !important;
+
+}
+
+
+
+/* ===== StockSphere Inventory Table ===== */
+
+.table-card {
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: appear 0.7s ease both;
+}
+
+.table-card h5 {
+    font-size: 18px;
+    font-weight: 750;
+    color: #172554;
+    margin-bottom: 0;
+}
+
+/* Search input */
+#searchInput {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#searchInput:focus {
+    background: #ffffff;
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    outline: none;
+}
+
+/* Keep wide inventory tables usable */
+.table-card .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Table headings */
+.table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    padding: 13px 12px;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.table thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.table thead th:last-child {
+    border-top-right-radius: 8px;
+}
+
+/* Inventory rows */
+.table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+.table tbody tr:hover > td {
+    background: #f8faff;
+}
+
+.table tbody tr:last-child > td {
+    border-bottom: 0;
+}
+
+/* Product links and highlighted values */
+.table td .text-primary {
+    color: #4f46e5 !important;
+    background: #eef2ff;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+    .table-card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .table thead th {
+        padding: 11px 10px;
+        font-size: 10px;
+    }
+
+    .table td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+}
+
+
+.stock-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    background: #e2f8ef;
+
+    color: #14845b;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+
+.stock-badge::before {
+
+    content: "";
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+}
+
+
+
+.low-stock {
+
+    background: #fff2df;
+
+    color: #c17a0b;
+
+}
+
+
+
+\#productCount {
+
+    font-size: 11px;
+
+    color: var(--muted) !important;
+
+}
+
+
+
+/* Alerts and footer */
+
+.alert {
+
+    border: 0;
+
+    border-radius: 12px;
+
+}
+
+
+
+.main-content > .text-center {
+
+    font-size: 11px;
+
+    margin-top: 30px !important;
+
+    color: #9398ae !important;
+
+}
+
+
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 991px) {
+
+    .main-content {
+
+        padding: 25px 20px;
+
+    }
+
+
+
+    .stat-card {
+
+        padding: 19px;
+
+    }
+
+
+
+    .table-card {
+
+        padding: 20px;
+
+    }
+
+}
+
+
+
+@media (max-width: 767px) {
+
+    .sidebar {
+
+        min-height: auto;
+
+        padding: 20px;
+
+    }
+
+
+
+    .brand {
+
+        margin-bottom: 20px;
+
+    }
+
+
+
+    .sidebar .mt-5 {
+
+        margin-top: 20px !important;
+
+    }
+
+
+
+    .main-content {
+
+        padding: 22px 14px;
+
+    }
+
+
+
+    .stat-card h2 {
+
+        font-size: 26px;
+
+    }
+
+
+
+    .table-card {
+
+        padding: 16px;
+
+        border-radius: 15px;
+
+    }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
+
+
+/* ===== StockSphere UI Improvements ===== */
+
+:root {
+    --ss-primary: #2563eb;
+    --ss-primary-dark: #1d4ed8;
+    --ss-bg: #f4f7fb;
+    --ss-surface: #ffffff;
+    --ss-text: #172033;
+    --ss-muted: #64748b;
+    --ss-border: #e2e8f0;
+    --ss-radius: 14px;
+    --ss-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+body {
+    background: var(--ss-bg);
+    color: var(--ss-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ss-text);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.card {
+    border: 1px solid var(--ss-border);
+    border-radius: var(--ss-radius);
+    box-shadow: var(--ss-shadow);
+}
+
+.btn {
+    border-radius: 9px;
+    font-weight: 500;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--ss-primary);
+    border-color: var(--ss-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--ss-primary-dark);
+    border-color: var(--ss-primary-dark);
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ss-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f8fafc;
+    color: var(--ss-muted);
+    font-size: 0.82rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.table td,
+.table th {
+    padding: 12px 14px;
+}
+
+@media (max-width: 768px) {
+    .container,
+    .container-fluid {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .card {
+        margin-bottom: 14px;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .btn {
+        min-height: 38px;
+    }
+}
+
+/* ===== StockSphere Premium Login Page ===== */
+
+#loginScreen {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse at 10% 10%, #dbeafe 0%, transparent 35%),
+        linear-gradient(135deg, #f1f5f9, #eef2ff);
+}
+
+#loginScreen .login-wrapper {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    overflow: hidden;
+    border-radius: 26px;
+    background: #ffffff;
+    box-shadow: 0 28px 80px rgba(15, 23, 42, 0.15);
+    animation: loginFadeIn 0.65s ease both;
+}
+
+/* Left branding panel */
+
+#loginScreen .login-brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 46px;
+    overflow: hidden;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(45, 212, 191, 0.22), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(59, 130, 246, 0.24), transparent 35%),
+        linear-gradient(145deg, #0f172a, #172554 60%, #134e4a);
+}
+
+#loginScreen .login-brand-panel::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -150px;
+    bottom: -150px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.025),
+        0 0 0 70px rgba(255, 255, 255, 0.02);
+    pointer-events: none;
+}
+
+#loginScreen .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+#loginScreen .brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: #0f172a;
+    background: #5eead4;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 24px rgba(45, 212, 191, 0.2);
+}
+
+#loginScreen .brand-content {
+    position: relative;
+    z-index: 1;
+    margin: 55px 0;
+}
+
+#loginScreen .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid rgba(94, 234, 212, 0.3);
+    border-radius: 30px;
+    color: #99f6e4;
+    background: rgba(45, 212, 191, 0.08);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#loginScreen .brand-content h1 {
+    margin: 26px 0 18px;
+    color: #ffffff;
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+#loginScreen .brand-content h1 span {
+    color: #5eead4;
+}
+
+#loginScreen .brand-content > p {
+    max-width: 390px;
+    color: #cbd5e1;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+#loginScreen .brand-features {
+    display: grid;
+    gap: 17px;
+    margin-top: 32px;
+}
+
+#loginScreen .brand-features div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+}
+
+#loginScreen .brand-features i {
+    color: #5eead4;
+    font-size: 1.05rem;
+}
+
+#loginScreen .brand-footer {
+    position: relative;
+    z-index: 1;
+    color: #94a3b8;
+    font-size: 0.82rem;
+}
+
+#loginScreen .brand-footer i {
+    margin-right: 7px;
+    color: #5eead4;
+}
+
+/* Right login panel */
+
+#loginScreen .login-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    background: #ffffff;
+}
+
+#loginScreen .login-card {
+    width: 100%;
+    max-width: 370px;
+}
+
+#loginScreen .login-mobile-logo {
+    display: none;
+    color: #0f766e;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+#loginScreen .login-heading-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 23px;
+    border-radius: 17px;
+    color: #0f766e;
+    background: #ccfbf1;
+    font-size: 1.5rem;
+}
+
+#loginScreen .login-card h2 {
+    margin: 0 0 9px;
+    color: #0f172a;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+#loginScreen .login-subtitle {
+    margin-bottom: 35px;
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+#loginScreen .form-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 0.87rem;
+    font-weight: 650;
+}
+
+#loginScreen .login-input-group {
+    position: relative;
+}
+
+#loginScreen .login-input-group > i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    z-index: 2;
+    color: #94a3b8;
+    font-size: 1.05rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+#loginScreen .login-input-group .form-control {
+    width: 100%;
+    min-height: 53px;
+    padding: 13px 15px 13px 45px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #0f172a;
+    background: #f8fafc;
+    font-size: 0.92rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+#loginScreen .login-input-group .form-control::placeholder {
+    color: #a0aec0;
+}
+
+#loginScreen .login-input-group .form-control:focus {
+    border-color: #14b8a6;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12);
+    outline: none;
+}
+
+#loginScreen .login-submit-btn {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #0f766e, #0d9488);
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.22);
+    font-size: 0.94rem;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+#loginScreen .login-submit-btn:hover {
+    color: #ffffff;
+    background: linear-gradient(110deg, #115e59, #0f766e);
+    box-shadow: 0 12px 25px rgba(13, 148, 136, 0.3);
+    transform: translateY(-2px);
+}
+
+#loginScreen .login-submit-btn:active {
+    transform: translateY(0);
+}
+
+#loginScreen .login-security-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 27px;
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+#loginScreen .login-security-note i {
+    color: #0d9488;
+}
+
+#loginScreen .login-copyright {
+    margin: 28px 0 0;
+    color: #94a3b8;
+    font-size: 0.73rem;
+    text-align: center;
+}
+
+#loginScreen #loginMessage {
+    overflow-wrap: anywhere;
+    font-size: 0.88rem;
+}
+
+@keyframes loginFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+    #loginScreen {
+        padding: 20px;
+    }
+
+    #loginScreen .login-wrapper {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    #loginScreen .login-brand-panel {
+        display: none;
+    }
+
+    #loginScreen .login-form-panel {
+        padding: 42px 35px;
+    }
+
+    #loginScreen .login-mobile-logo {
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+    #loginScreen {
+        padding: 12px;
+    }
+
+    #loginScreen .login-wrapper {
+        border-radius: 20px;
+    }
+
+    #loginScreen .login-form-panel {
+        padding: 30px 22px;
+    }
+
+    #loginScreen .login-card h2 {
+        font-size: 1.75rem;
+    }
+
+    #loginScreen .login-subtitle {
+        margin-bottom: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #loginScreen .login-wrapper {
+        animation: none;
+    }
+
+    #loginScreen .login-submit-btn,
+    #loginScreen .login-input-group .form-control {
+        transition: none;
+    }
+}
+
+/* ===== StockSphere Sidebar ===== */
+
+.sidebar {
+    background: #111827;
+    color: #f8fafc;
+    min-height: 100vh;
+    padding: 24px 16px;
+}
+
+.sidebar .nav {
+    gap: 6px;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    color: #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.1rem;
+}
+
+.sidebar .nav-link:hover {
+    color: #ffffff;
+    background: #273449;
+}
+
+.sidebar .nav-link.active {
+    color: #ffffff;
+    background: #2563eb;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.sidebar .btn-outline-danger {
+    border-color: #475569;
+    color: #fecaca;
+    border-radius: 9px;
+}
+
+.sidebar .btn-outline-danger:hover {
+    color: #ffffff;
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+        padding: 14px 12px;
+    }
+
+    .sidebar .nav {
+        gap: 4px;
+    }
+
+    .sidebar .nav-link {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ===== StockSphere Dashboard Summary Cards ===== */
+
+
+/* Dashboard summary cards */
+.stat-card {
+    position: relative;
+    height: 100%;
+    min-width: 0;
+    padding: 22px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #bfdbfe;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+}
+
+.stat-card .d-flex {
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.stat-card .d-flex > div:first-child {
+    min-width: 0;
+}
+
+.stat-card p {
+    margin-bottom: 8px !important;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    margin-bottom: 0;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 750;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.stat-card .stat-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 1.35rem;
+}
+
+.stat-card > small {
+    display: block;
+    margin-top: 12px;
+    color: #64748b !important;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+}
+
+.stat-card .text-secondary {
+    display: block;
+    margin-top: 8px;
+    color: #64748b !important;
+    font-size: 0.88rem;
+}
+
+.stat-card h2,
+.stat-card h3,
+.stat-card .stat-value {
+    color: #172554;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+    .stat-card {
+        padding: 17px;
+        border-radius: 12px;
+    }
+}
+
+
+/* ===== StockSphere Main Dashboard Layout ===== */
+
+#dashboardScreen {
+    min-height: 100vh;
+    background: #f4f7fb;
+}
+
+#dashboardScreen > .container-fluid {
+    padding: 0;
+}
+
+#dashboardScreen > .container-fluid > .row {
+    --bs-gutter-x: 0;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#dashboardScreen .sidebar {
+    position: relative;
+    align-self: stretch;
+}
+
+#dashboardScreen .sidebar + * {
+    min-width: 0;
+}
+
+#dashboardScreen .container-fluid {
+    max-width: 100%;
+}
+
+@media (max-width: 767.98px) {
+    #dashboardScreen > .container-fluid > .row {
+        display: block;
+    }
+
+    #dashboardScreen .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    #dashboardScreen .sidebar .brand {
+        margin-bottom: 12px;
+    }
+
+    #dashboardScreen .sidebar .nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #dashboardScreen .sidebar .nav-link {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Compact Reports & Analytics date filters */
+
+#reportsSection {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+}
+
+#reportsSection > .d-flex {
+    margin-bottom: 16px !important;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#reportsSection .card-body {
+    padding: 16px;
+}
+
+#reportsSection .form-label {
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+}
+
+#reportsSection .form-control {
+    min-height: 40px;
+    padding: 7px 10px;
+}
+
+#reportsSection .btn {
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+    #reportsSection > .d-flex {
+        align-items: flex-start !important;
+    }
+
+    #reportsSection > .d-flex > button {
+        width: 100%;
+    }
+
+    #reportsSection .card-body {
+        padding: 12px;
+    }
+
+    #reportsSection .col-md-4.d-flex {
+        flex-wrap: wrap;
+    }
+
+    #reportsSection .col-md-4.d-flex .btn {
+        flex: 1 1 auto;
+    }
+}
+/* ===== StockSphere Reports & Analytics ===== */
+
+#reportsSection {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+#reportsSection > .d-flex {
+    margin-bottom: 12px !important;
+}
+
+/* Compact stock summary row */
+#reportsSection #stockMovementSummary {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+    padding: 0 !important;
+    align-items: flex-start !important;
+}
+
+#reportsSection #stockMovementSummary > .col-md-4 {
+    align-self: flex-start !important;
+}
+
+#reportsSection #stockMovementSummary > .col-md-4 > .card {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+#reportsSection #stockMovementSummary .card-body {
+    padding: 8px 14px !important;
+}
+
+#reportsSection #stockMovementSummary p {
+    margin-bottom: 2px !important;
+    font-size: 0.84rem;
+}
+
+#reportsSection #stockMovementSummary h3 {
+    margin: 0 0 2px !important;
+    font-size: 1.3rem !important;
+    line-height: 1.2;
+}
+
+#reportsSection #stockMovementSummary small {
+    font-size: 0.74rem;
+}
+
+/* Inventory by Category spacing */
+#reportsSection #categoryReportCard {
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+    transform: none !important;
+}
+
+#reportsSection #categoryReportCard > .card-header {
+    padding-top: 8px !important;
+}
+
+#reportsSection #categoryReportCard .card-body {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+
+/* ===== Reports Summary Card Polish ===== */
+
+#reportsSection #stockMovementSummary > .col-md-4 > .card {
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#reportsSection #stockMovementSummary > .col-md-4 > .card:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07) !important;
+}
+
+#reportsSection #stockMovementSummary .card-body {
+    padding: 14px 16px !important;
+}
+
+#reportsSection #stockMovementSummary p {
+    color: #64748b !important;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+#reportsSection #stockMovementSummary h3 {
+    margin: 0 0 4px !important;
+    font-size: 1.5rem !important;
+    font-weight: 750 !important;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+#reportsSection #stockMovementSummary small {
+    color: #64748b !important;
+    font-size: 0.78rem;
+}
+
+
+/* ===== StockSphere Global UI Polish ===== */
+
+body {
+    color: var(--text);
+    background-color: var(--bg);
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+    letter-spacing: -0.025em;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.form-control,
+.form-select {
+    border-color: var(--border);
+    border-radius: 10px;
+    color: var(--text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(109, 92, 231, 0.12);
+}
+
+.btn {
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.card {
+    color: var(--text);
+}
+
+.text-secondary {
+    color: var(--muted) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+<!-- Login Screen -->
+<div id="loginScreen" class="container-fluid">
+    <div class="login-wrapper">
+
+        <!-- Left Branding Panel -->
+        <div class="login-brand-panel">
+            <div class="brand-logo">
+                <div class="brand-icon">
+                    <i class="bi bi-box-seam-fill"></i>
+                </div>
+                <span>StockSphere</span>
+            </div>
+
+            <div class="brand-content">
+                <span class="brand-badge">
+                    <i class="bi bi-stars"></i> SMART INVENTORY MANAGEMENT
+                </span>
+
+                <h1>
+                    Manage smarter.<br>
+                    <span>Grow faster.</span>
+                </h1>
+
+                <p>
+                    Take control of your inventory with a smarter,
+                    simpler way to manage products, suppliers, and stock.
+                </p>
+
+                <div class="brand-features">
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Real-time inventory tracking
+                    </div>
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Smart reports and analytics
+                    </div>
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Organized stock management
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                <i class="bi bi-shield-check"></i>
+                Your inventory, organized.
+            </div>
+        </div>
+
+        <!-- Right Login Panel -->
+        <div class="login-form-panel">
+            <div class="login-card">
+
+                <div class="login-mobile-logo">
+                    <i class="bi bi-box-seam-fill"></i> StockSphere
+                </div>
+
+                <div class="login-heading-icon">
+                    <i class="bi bi-person-lock"></i>
+                </div>
+
+                <h2>Welcome back</h2>
+                <p class="login-subtitle">
+                    Sign in to continue to your dashboard.
+                </p>
+
+                <form id="loginForm">
+                    <div class="mb-4">
+                        <label for="loginUsername" class="form-label">
+                            Username
+                        </label>
+                        <div class="login-input-group">
+                            <i class="bi bi-person"></i>
+                            <input
+                                type="text"
+                                id="loginUsername"
+                                class="form-control"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="loginPassword" class="form-label">
+                            Password
+                        </label>
+                        <div class="login-input-group">
+                            <i class="bi bi-lock"></i>
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                class="form-control"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn login-submit-btn w-100">
+                        <span>Sign In to Dashboard</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <p id="loginMessage"
+                       class="text-danger mt-3 mb-0"
+                       role="alert"
+                       aria-live="polite"></p>
+                </form>
+
+                <div class="login-security-note">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    Secure access to your workspace
+                </div>
+
+                <p class="login-copyright">
+                    © 2026 StockSphere. All rights reserved.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Main Dashboard -->
+<div id="dashboardScreen" style="display: none;">
+<div class="container-fluid">
+
+    <div class="row">
+
+
+
+        <aside class="col-md-3 col-lg-2 sidebar">
+
+            <div class="brand">
+
+                <i class="bi bi-box-seam"></i>
+
+                Stock<span>Sphere</span>
+
+            </div>
+
+
+
+            <p class="text-uppercase small text-secondary">Workspace</p>
+
+
+
+            <nav class="nav flex-column">
+
+                <a class="nav-link active" href="/">
+
+                    <i class="bi bi-grid me-2"></i> Dashboard
+
+                </a>
+
+                <a class="nav-link" href="#inventory">
+
+                    <i class="bi bi-boxes me-2"></i> Inventory
+
+                </a>
+
+                <a class="nav-link" href="#inventory">
+
+                    <i class="bi bi-truck me-2"></i> Suppliers
+
+                </a>
+
+                <a class="nav-link" href="#inventory">
+
+                    <i class="bi bi-arrow-left-right me-2"></i> Transactions
+
+                </a>
+
+            </nav>
+ <div class="mt-3 px-2">
+    <button type="button" id="logoutButton"
+            class="btn btn-outline-danger w-100">
+        <i class="bi bi-box-arrow-right me-2"></i>
+        Logout
+    </button>
+</div>
+
+
+            <div class="mt-5 small text-secondary">
+
+                SMART INVENTORY MANAGEMENT
+
+                <div class="mt-2">Version 1.0</div>
+
+            </div>
+
+        </aside>
+
+
+
+        <main class="col-md-9 col-lg-10 main-content">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                <div>
+
+                    <h2 class="fw-bold mb-1">Inventory Dashboard</h2>
+
+                    <p class="text-secondary mb-0">
+
+                        Welcome back! Here's your inventory overview.
+
+                    </p>
+
+                </div>
+
+
+
+
+
+<div class="d-flex gap-2 flex-wrap">
+
+    <button class="btn btn-light border rounded-3 px-3"
+
+            onclick="openProductModal()">
+
+        <i class="bi bi-plus-lg me-1"></i> Add Product
+
+    </button>
+
+
+
+    <button class="primary-btn" onclick="loadProducts()">
+
+        <i class="bi bi-arrow-clockwise me-2"></i>Refresh Data
+
+    </button>
+  
+<button class="btn btn-success rounded-3 px-3"
+        onclick="openStockTransactionModal('IN')">
+    <i class="bi bi-plus-circle me-1"></i> Stock IN
+</button>
+
+<button class="btn btn-danger rounded-3 px-3"
+        onclick="openStockTransactionModal('OUT')">
+    <i class="bi bi-dash-circle me-1"></i> Stock OUT
+</button>
+
+</div>
+
+
+
+            </div>
+
+
+            <!-- Low-stock alert banner -->
+            <div id="lowStockAlert"
+                 class="alert alert-warning d-none rounded-3 mb-3 py-2"
+                 role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Low Stock Alert!</strong>
+                <span id="lowStockAlertMessage">
+                    Some products need restocking.
+                </span>
+            </div>
+
+
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="d-flex justify-content-between">
+
+                            <div>
+
+                                <p class="text-secondary mb-2">Total Products</p>
+
+                                <h2 id="totalProducts" class="fw-bold">—</h2>
+
+                            </div>
+
+                            <div class="stat-icon bg-primary-subtle text-primary">
+
+                                <i class="bi bi-box-seam"></i>
+
+                            </div>
+
+                        </div>
+
+                        <small class="text-secondary">Registered items</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="d-flex justify-content-between">
+
+                            <div>
+
+                                <p class="text-secondary mb-2">Units in Stock</p>
+
+                                <h2 id="totalUnits" class="fw-bold">—</h2>
+
+                            </div>
+
+                            <div class="stat-icon bg-success-subtle text-success">
+
+                                <i class="bi bi-stack"></i>
+
+                            </div>
+
+                        </div>
+
+                        <small class="text-secondary">Across all products</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="d-flex justify-content-between">
+
+                            <div>
+
+                                <p class="text-secondary mb-2">Low Stock Items</p>
+
+                                <h2 id="lowStock" class="fw-bold">—</h2>
+
+                            </div>
+
+                            <div class="stat-icon bg-warning-subtle text-warning">
+
+                                <i class="bi bi-exclamation-triangle"></i>
+
+                            </div>
+
+                        </div>
+
+                        <small class="text-secondary">At or below reorder level</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="d-flex justify-content-between">
+
+                            <div>
+
+                                <p class="text-secondary mb-2">Stock Cost Value</p>
+
+                                <h2 id="stockValue" class="fw-bold fs-3">—</h2>
+
+                            </div>
+
+                            <div class="stat-icon bg-info-subtle text-info">
+
+                                <i class="bi bi-currency-rupee"></i>
+
+                            </div>
+
+                        </div>
+
+                        <small class="text-secondary">Quantity × cost price</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="table-card" id="inventory">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                    <div>
+
+                        <h5 class="fw-bold mb-1">Product Inventory</h5>
+
+                        <p class="text-secondary small mb-0">
+
+                            Products retrieved from your database
+
+                        </p>
+
+                    </div>
+
+
+
+                    <input id="searchInput" type="search"
+
+                           class="form-control"
+
+                           style="max-width: 280px"
+
+                           placeholder="Search products or SKU...">
+                           <select id="categoryFilter"
+        class="form-select"
+        style="max-width: 200px">
+    <option value="">All Categories</option>
+</select>
+<select id="supplierFilter"
+        class="form-select"
+        style="max-width: 200px">
+    <option value="">All Suppliers</option>
+</select>
+            <select id="stockFilter"
+        class="form-select"
+        style="max-width: 180px">
+    <option value="">All Stock Levels</option>
+    <option value="low">Low Stock Only</option>
+    <option value="available">In Stock Only</option>
+</select>
+            <select id="sortFilter"
+        class="form-select"
+        style="max-width: 200px">
+    <option value="">Default Order</option>
+    <option value="name-asc">Name: A to Z</option>
+    <option value="name-desc">Name: Z to A</option>
+    <option value="quantity-asc">Quantity: Low to High</option>
+    <option value="quantity-desc">Quantity: High to Low</option>
+    <option value="price-asc">Selling Price: Low to High</option>
+    <option value="price-desc">Selling Price: High to Low</option>
+    <option value="newest">Newest First</option>
+</select>
+                </div>
+
+
+
+                <div id="errorMessage" class="alert alert-danger d-none"></div>
+
+
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                     <thead>
+    <tr>
+        <th>SKU</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Supplier</th>
+        <th>Cost Price</th>
+        <th>Selling Price</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+
+                        <tbody id="productTable">
+
+                            <tr>
+
+                                <td colspan="7" class="text-center text-secondary py-5">
+
+                                    Loading inventory...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+    <div class="text-secondary small" id="productCount">
+        Showing 0 products
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="text-secondary small" id="productPageInfo">
+            Page 1 of 1
+        </span>
+
+        <label for="productPageSize" class="small text-secondary">
+            Per page:
+        </label>
+
+        <select id="productPageSize"
+                class="form-select form-select-sm"
+                style="width: 80px;"
+                onchange="changeProductPageSize()">
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+        </select>
+
+        <button type="button"
+                id="productPrevBtn"
+                class="btn btn-sm btn-outline-primary"
+                onclick="changeProductPage(-1)"
+                disabled>
+            Previous
+        </button>
+
+        <button type="button"
+                id="productNextBtn"
+                class="btn btn-sm btn-outline-primary"
+                onclick="changeProductPage(1)"
+                disabled>
+            Next
+        </button>
+    </div>
+</div>
+
+
+
+    
+</div>
+
+
+                
+
+<!-- Supplier Management Section -->
+<div class="card border-0 shadow-sm rounded-4 mt-4" id="suppliersSection">
+    <div class="card-body p-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h5 class="fw-bold mb-1">
+                    <i class="bi bi-truck text-primary me-2"></i>
+                    Supplier Management
+                </h5>
+                <p class="text-secondary small mb-0">
+                    Manage your suppliers and their contact details.
+                </p>
+            </div>
+
+            <button type="button" class="btn btn-primary"
+                    onclick="openSupplierModal()">
+                <i class="bi bi-plus-lg me-1"></i>
+                Add Supplier
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Supplier Name</th>
+                        <th>Contact Person</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="supplierTable">
+                    <tr>
+                        <td colspan="6"
+                            class="text-center text-secondary py-4">
+                            Loading suppliers...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+    <div class="text-secondary small" id="supplierCount">
+        Showing 0 supplier(s)
+    </div>
+
+    
+<div class="text-secondary small" id="supplierPageInfo">
+    Page 1 of 1
+</div>
+
+<div class="d-flex flex-wrap align-items-center gap-2">
+    <label for="supplierPageSize" class="small text-secondary">
+        Per page:
+    </label>
+
+    <select id="supplierPageSize"
+            class="form-select form-select-sm"
+            style="width: 80px;"
+            onchange="changeSupplierPageSize()">
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+    </select>
+
+    <button type="button"
+            id="supplierPrevBtn"
+            class="btn btn-sm btn-outline-primary"
+            onclick="changeSupplierPage(-1)"
+            disabled>
+        Previous
+    </button>
+
+    <button type="button"
+            id="supplierNextBtn"
+            class="btn btn-sm btn-outline-primary"
+            onclick="changeSupplierPage(1)"
+            disabled>
+        Next
+    </button>
+</div>
+
+</div>
+
+
+    </div>
+</div>
+<!-- End Supplier Management Section -->
+
+<!-- Stock Transaction History -->
+<div class="card border-0 shadow-sm rounded-4 mt-4">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="fw-bold mb-1">
+                    <i class="bi bi-arrow-left-right text-primary me-2"></i>
+                    Stock Transactions
+                </h5>
+                <p class="text-secondary small mb-0">
+                    Recent stock IN and OUT activity
+                </p>
+            </div>
+
+            <button class="btn btn-outline-primary btn-sm"
+                    type="button"
+                    onclick="loadStockTransactions()">
+                <i class="bi bi-arrow-clockwise me-1"></i>
+                Refresh
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Reference</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTable">
+                    <tr>
+                        <td colspan="5"
+                            class="text-center text-secondary py-4">
+                            Loading transactions...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+    <div class="text-secondary small" id="transactionCount">
+        Showing 0 transaction(s)
+    </div>
+
+   
+<div class="text-secondary small" id="transactionPageInfo">
+    Page 1 of 1
+</div>
+
+<div class="d-flex flex-wrap align-items-center gap-2">
+    <label for="transactionPageSize" class="small text-secondary">
+        Per page:
+    </label>
+    <select id="transactionPageSize"
+            class="form-select form-select-sm"
+            style="width: 80px;"
+            onchange="changeTransactionPageSize()">
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+    </select>
+    <button type="button"
+            id="transactionPrevBtn"
+            class="btn btn-sm btn-outline-primary"
+            onclick="changeTransactionPage(-1)"
+            disabled>
+        Previous
+    </button>
+    <button type="button"
+            id="transactionNextBtn"
+            class="btn btn-sm btn-outline-primary"
+            onclick="changeTransactionPage(1)"
+            disabled>
+        Next
+    </button>
+</div>
+
+</div>
+
+    </div>
+</div>
+
+            
+
+
+
+            <p class="text-center text-secondary small mt-4">
+
+                © 2026 StockSphere · Smart Inventory Management System
+
+            </p>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- Add Product Modal -->
+
+<div class="modal fade" id="productModal" tabindex="-1"
+
+     aria-labelledby="productModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+
+
+
+            <div class="modal-header border-0 px-4 pt-4">
+
+                <div>
+
+                    <h5 class="modal-title fw-bold" id="productModalLabel">
+
+                        <i class="bi bi-box-seam text-primary me-2"></i>
+
+                        Add New Product
+
+                    </h5>
+
+                    <p class="text-secondary small mb-0 mt-1">
+
+                        Enter your inventory details below.
+
+                    </p>
+
+                </div>
+
+                <button type="button" class="btn-close"
+
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+
+            </div>
+
+
+
+            <form id="productForm">
+
+                <div class="modal-body px-4">
+
+                    <div id="productFormMessage"
+
+                         class="alert d-none" role="alert"></div>
+
+
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label for="productSku" class="form-label fw-semibold">
+
+                                SKU *
+
+                            </label>
+
+                            <input id="productSku" name="sku"
+
+                                   class="form-control" required
+
+                                   maxlength="50" placeholder="e.g. SKU-1002">
+
+                        </div>
+
+
+
+                        <div class="col-md-6">
+
+                            <label for="productName" class="form-label fw-semibold">
+
+                                Product Name *
+
+                            </label>
+
+                            <input id="productName" name="name"
+
+                                   class="form-control" required
+
+                                   maxlength="150" placeholder="Product name">
+
+                        </div>
+
+
+
+                        <div class="col-md-6">
+
+                            <label for="productCategory" class="form-label fw-semibold">
+
+                                Category
+
+                            </label>
+
+                            <select id="productCategory" name="category"
+
+                                    class="form-select">
+
+                                <option value="">Select category</option>
+
+                                <option>Electronics</option>
+
+                                <option>Clothing</option>
+
+                                <option>Food & Beverages</option>
+
+                                <option>Home & Kitchen</option>
+
+                                <option>Office Supplies</option>
+
+                                <option>Other</option>
+
+                            </select>
+                       
+                        </div>
+                        <!-- Supplier Field -->
+<div class="mb-3">
+    <label for="productSupplier" class="form-label">
+        Supplier
+    </label>
+
+    <select id="productSupplier" name="supplier_id"
+            class="form-select">
+        <option value="">No supplier selected</option>
+    </select>
+</div>
+
+
+
+                        <div class="col-md-6">
+
+                            <label for="productQuantity" class="form-label fw-semibold">
+
+                                Initial Quantity *
+
+                            </label>
+
+                            <input id="productQuantity" name="quantity"
+
+                                   type="number" class="form-control"
+
+                                   min="0" step="1" value="0" required>
+
+                        </div>
+
+
+
+                        <div class="col-md-6">
+
+                            <label for="productCost" class="form-label fw-semibold">
+
+                                Cost Price (₹) *
+
+                            </label>
+
+                            <input id="productCost" name="cost_price"
+
+                                   type="number" class="form-control"
+
+                                   min="0" step="0.01" required placeholder="0.00">
+
+                        </div>
+
+
+
+                        <div class="col-md-6">
+
+                            <label for="productSelling" class="form-label fw-semibold">
+
+                                Selling Price (₹) *
+
+                            </label>
+
+                            <input id="productSelling" name="selling_price"
+
+                                   type="number" class="form-control"
+
+                                   min="0" step="0.01" required placeholder="0.00">
+
+                        </div>
+
+
+
+                        <div class="col-md-6">
+
+                            <label for="productReorder" class="form-label fw-semibold">
+
+                                Reorder Level *
+
+                            </label>
+
+                            <input id="productReorder" name="reorder_level"
+
+                                   type="number" class="form-control"
+
+                                   min="0" step="1" value="10" required>
+
+                        </div>
+
+
+
+                        <div class="col-12">
+
+                            <label for="productDescription"
+
+                                   class="form-label fw-semibold">
+
+                                Description
+
+                            </label>
+
+                            <textarea id="productDescription" name="description"
+
+                                      class="form-control" rows="2"
+
+                                      placeholder="Optional product details"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="modal-footer border-0 px-4 pb-4">
+
+                    <button type="button" class="btn btn-light rounded-3"
+
+                            data-bs-dismiss="modal">Cancel</button>
+
+                    <button type="submit" id="saveProductBtn"
+
+                            class="primary-btn">
+
+                        <i class="bi bi-check2-circle me-1"></i>
+
+                        Save Product
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Stock Transaction Modal -->
+<div class="modal fade" id="stockTransactionModal" tabindex="-1"
+     aria-labelledby="stockTransactionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+
+            <div class="modal-header border-0 px-4 pt-4">
+                <div>
+                    <h5 class="modal-title fw-bold"
+                        id="stockTransactionModalLabel">
+                        Record Stock Transaction
+                    </h5>
+                    <p class="text-secondary small mb-0">
+                        Update inventory stock levels.
+                    </p>
+                </div>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form id="stockTransactionForm">
+                <div class="modal-body px-4">
+
+                    <div id="stockTransactionMessage"
+                         class="alert d-none" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label for="stockProduct"
+                               class="form-label fw-semibold">
+                            Product *
+                        </label>
+                        <select id="stockProduct" class="form-select" required>
+                            <option value="">Select a product</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="stockTransactionType"
+                               class="form-label fw-semibold">
+                            Transaction Type *
+                        </label>
+                        <select id="stockTransactionType"
+                                class="form-select" required>
+                            <option value="IN">Stock IN — Add stock</option>
+                            <option value="OUT">Stock OUT — Remove stock</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="stockTransactionQuantity"
+                               class="form-label fw-semibold">
+                            Quantity *
+                        </label>
+                        <input id="stockTransactionQuantity"
+                               type="number" class="form-control"
+                               min="1" step="1" required
+                               placeholder="Enter quantity">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="stockTransactionReference"
+                               class="form-label fw-semibold">
+                            Reference
+                        </label>
+                        <input id="stockTransactionReference"
+                               class="form-control" maxlength="100"
+                               placeholder="e.g. Purchase invoice number">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="stockTransactionNotes"
+                               class="form-label fw-semibold">
+                            Notes
+                        </label>
+                        <textarea id="stockTransactionNotes"
+                                  class="form-control" rows="2"
+                                  placeholder="Optional notes"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button"
+                            class="btn btn-light rounded-3"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" id="saveStockTransactionBtn"
+                            class="btn btn-primary rounded-3">
+                        Save Transaction
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+let allProducts = [];
+let currentProductPage = 1;
+let productPageSize = 5;
+let filteredProducts = [];
+
+
+ // Check whether a user is logged in
+async function checkLoginStatus() {
+    try {
+        const response = await fetch("/api/me", {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        if (response.ok) {
+            const user = await response.json();
+
+            // Store the logged-in user's role for UI permissions
+           window.currentUserRole = user.user.role;
+
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("dashboardScreen").style.display = "block";
+
+            await loadProducts();
+            await loadSuppliers();
+            await loadStockTransactions();
+            await loadDashboardStats();
+            await loadReports();
+        } else {
+            window.currentUserRole = null;
+            document.getElementById("dashboardScreen").style.display = "none";
+            document.getElementById("loginScreen").style.display = "block";
+        }
+    } catch (error) {
+        console.error("Login status check failed:", error);
+        window.currentUserRole = null;
+        document.getElementById("dashboardScreen").style.display = "none";
+        document.getElementById("loginScreen").style.display = "block";
+    }
+}
+
+// Handle login form submission
+document.getElementById("loginForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    message.textContent = "Logging in...";
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            message.classList.remove("text-danger");
+            message.classList.add("text-success");
+            message.textContent = "Login successful!";
+
+            await checkLoginStatus();
+        } else {
+            message.classList.remove("text-success");
+            message.classList.add("text-danger");
+            message.textContent = data.message || "Login failed.";
+        }
+    } catch (error) {
+        console.error("Login error:", error);
+        message.classList.remove("text-success");
+        message.classList.add("text-danger");
+        message.textContent = "Unable to connect to the server.";
+    }
+});
+// Handle logout
+document.getElementById("logoutButton").addEventListener("click", async function () {
+    try {
+        const response = await fetch("/api/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            document.getElementById("loginForm").reset();
+            document.getElementById("loginMessage").textContent = "";
+
+            document.getElementById("dashboardScreen").style.display = "none";
+            document.getElementById("loginScreen").style.display = "block";
+        } else {
+            alert(data.message || "Logout failed.");
+        }
+    } catch (error) {
+        console.error("Logout error:", error);
+        alert("Unable to connect to the server.");
+    }
+});
+    async function loadProducts() {
+
+        const table = document.getElementById("productTable");
+
+        const error = document.getElementById("errorMessage");
+
+
+
+        error.classList.add("d-none");
+
+        table.innerHTML = `
+
+            <tr><td colspan="7" class="text-center py-5">
+
+                Loading products...
+
+            </td></tr>`;
+
+
+
+        try {
+
+            const response = await fetch("/api/products");
+
+
+
+            if (!response.ok) {
+
+                throw new Error("The products API returned an error.");
+
+            }
+
+
+
+            allProducts = await response.json();
+            populateCategoryFilter();
+
+
+
+            document.getElementById("totalProducts").textContent =
+
+                allProducts.length;
+
+
+
+            document.getElementById("totalUnits").textContent =
+
+                allProducts.reduce((sum, p) => sum + Number(p.quantity || 0), 0);
+
+
+
+            document.getElementById("lowStock").textContent =
+
+                allProducts.filter(p =>
+
+                    Number(p.quantity) <= Number(p.reorder_level)
+
+                ).length;
+
+
+
+            const value = allProducts.reduce((sum, p) =>
+
+                sum + Number(p.cost_price || 0) * Number(p.quantity || 0), 0
+
+            );
+
+
+
+            document.getElementById("stockValue").textContent =
+
+                "₹" + value.toLocaleString("en-IN", {
+
+                    maximumFractionDigits: 2
+
+                });
+
+
+
+            renderProducts(allProducts);
+
+
+
+        } catch (err) {
+            table.innerHTML = "";
+            error.textContent =
+                "Unable to load inventory. Check that the Flask server is running.";
+            error.classList.remove("d-none");
+            document.getElementById("productCount").textContent =
+                "Inventory could not be loaded.";
+        }
+    }
+
+let allTransactions = [];
+let currentTransactionPage = 1;
+let transactionPageSize = 5;
+
+    
+async function loadStockTransactions() {
+    const table = document.getElementById("transactionTable");
+    const countElement = document.getElementById("transactionCount");
+    const pageInfoElement = document.getElementById("transactionPageInfo");
+
+    try {
+        const response = await fetch("/api/stock-transactions");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error("Could not load stock transactions");
+        }
+
+        allTransactions = data.transactions || [];
+        currentTransactionPage = 1;
+
+        renderStockTransactions();
+
+    } catch (error) {
+        console.error("Transaction history error:", error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center text-danger py-4">
+                    Failed to load transactions. Please try again.
+                </td>
+            </tr>
+        `;
+
+        countElement.textContent = "Unable to load transactions";
+
+        if (pageInfoElement) {
+            pageInfoElement.textContent = "Page — of —";
+        }
+    }
+}
+
+function renderStockTransactions() {
+    const table = document.getElementById("transactionTable");
+    const countElement = document.getElementById("transactionCount");
+    const pageInfoElement = document.getElementById("transactionPageInfo");
+    const prevButton = document.getElementById("transactionPrevBtn");
+    const nextButton = document.getElementById("transactionNextBtn");
+
+    const total = allTransactions.length;
+    const totalPages = Math.max(1, Math.ceil(total / transactionPageSize));
+
+    currentTransactionPage = Math.min(currentTransactionPage, totalPages);
+
+    const startIndex = (currentTransactionPage - 1) * transactionPageSize;
+    const pageTransactions = allTransactions.slice(
+        startIndex,
+        startIndex + transactionPageSize
+    );
+
+    if (total === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center text-secondary py-4">
+                    No stock transactions found.
+                </td>
+            </tr>
+        `;
+        countElement.textContent = "Showing 0 transaction(s)";
+    } else {
+        table.innerHTML = pageTransactions.map(transaction => {
+            const type = transaction.transaction_type;
+            const badgeClass = type === "IN" ? "bg-success" : "bg-danger";
+            const date = new Date(transaction.created_at).toLocaleString();
+
+            return `
+                <tr>
+                    <td>${escapeHTML(date)}</td>
+                    <td>
+                        <div class="fw-semibold">
+                            ${escapeHTML(transaction.product_name || "")}
+                        </div>
+                        <div class="text-secondary small">
+                            ${escapeHTML(transaction.sku || "")}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge ${badgeClass}">
+                            ${escapeHTML(type)}
+                        </span>
+                    </td>
+                    <td>${Number(transaction.quantity)}</td>
+                    <td>${escapeHTML(transaction.reference || "—")}</td>
+                </tr>
+            `;
+        }).join("");
+
+        const firstShown = startIndex + 1;
+        const lastShown = Math.min(startIndex + transactionPageSize, total);
+
+        countElement.textContent =
+            `Showing ${firstShown}–${lastShown} of ${total} transaction(s)`;
+    }
+
+    if (pageInfoElement) {
+        pageInfoElement.textContent =
+            `Page ${currentTransactionPage} of ${totalPages}`;
+    }
+
+    if (prevButton) {
+        prevButton.disabled = currentTransactionPage === 1;
+    }
+
+    if (nextButton) {
+        nextButton.disabled = currentTransactionPage === totalPages;
+    }
+}
+
+function changeTransactionPage(direction) {
+    const totalPages = Math.max(
+        1,
+        Math.ceil(allTransactions.length / transactionPageSize)
+    );
+
+    currentTransactionPage = Math.max(
+        1,
+        Math.min(currentTransactionPage + direction, totalPages)
+    );
+
+    renderStockTransactions();
+}
+
+function changeTransactionPageSize() {
+    const selector = document.getElementById("transactionPageSize");
+
+    transactionPageSize = Number(selector.value) || 5;
+    currentTransactionPage = 1;
+
+    renderStockTransactions();
+}
+
+
+
+let allSuppliers = [];
+let currentSupplierPage = 1;
+let supplierPageSize = 5;
+
+
+
+async function loadSuppliers() {
+    const table = document.getElementById("supplierTable");
+    const count = document.getElementById("supplierCount");
+    const pageInfo = document.getElementById("supplierPageInfo");
+
+    try {
+        const response = await fetch("/api/suppliers");
+
+        if (!response.ok) {
+            throw new Error("Failed to load suppliers.");
+        }
+
+        allSuppliers = await response.json();
+        currentSupplierPage = 1;
+
+        // Update the supplier filter dropdown.
+        const supplierFilter = document.getElementById("supplierFilter");
+
+        if (supplierFilter) {
+            const selectedSupplier = supplierFilter.value;
+
+            supplierFilter.innerHTML = `
+                <option value="">All Suppliers</option>
+                ${allSuppliers.map(supplier => `
+                    <option value="${supplier.supplier_id}">
+                        ${escapeHTML(supplier.name || "")}
+                    </option>
+                `).join("")}
+            `;
+
+            supplierFilter.value = selectedSupplier;
+        }
+
+        // Update the product form supplier dropdown.
+        const supplierDropdown = document.getElementById("productSupplier");
+
+        if (supplierDropdown) {
+            const selectedSupplier = supplierDropdown.value;
+
+            supplierDropdown.innerHTML = `
+                <option value="">No supplier selected</option>
+                ${allSuppliers.map(supplier => `
+                    <option value="${supplier.supplier_id}">
+                        ${escapeHTML(supplier.name || "")}
+                    </option>
+                `).join("")}
+            `;
+
+            supplierDropdown.value = selectedSupplier;
+        }
+
+        renderSuppliers();
+
+    } catch (error) {
+        console.error("Supplier loading error:", error);
+
+        count.textContent = "Unable to load suppliers.";
+
+        if (pageInfo) {
+            pageInfo.textContent = "Page — of —";
+        }
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center text-danger py-4">
+                    Failed to load suppliers. Please refresh the page.
+                </td>
+            </tr>`;
+    }
+}
+
+function renderSuppliers() {
+    const table = document.getElementById("supplierTable");
+    const count = document.getElementById("supplierCount");
+    const pageInfo = document.getElementById("supplierPageInfo");
+    const prevButton = document.getElementById("supplierPrevBtn");
+    const nextButton = document.getElementById("supplierNextBtn");
+
+    const total = allSuppliers.length;
+    const totalPages = Math.max(1, Math.ceil(total / supplierPageSize));
+
+    currentSupplierPage = Math.min(currentSupplierPage, totalPages);
+
+    const startIndex = (currentSupplierPage - 1) * supplierPageSize;
+    const pageSuppliers = allSuppliers.slice(
+        startIndex,
+        startIndex + supplierPageSize
+    );
+
+    if (total === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center text-secondary py-4">
+                    No suppliers found. Click Add Supplier to create one.
+                </td>
+            </tr>`;
+
+        count.textContent = "Showing 0 supplier(s)";
+    } else {
+        table.innerHTML = pageSuppliers.map(supplier => `
+            <tr>
+                <td>${escapeHTML(supplier.name || "")}</td>
+                <td>${escapeHTML(supplier.contact_person || "-")}</td>
+                <td>${escapeHTML(supplier.email || "-")}</td>
+                <td>${escapeHTML(supplier.phone || "-")}</td>
+                <td>${escapeHTML(supplier.address || "-")}</td>
+                <td class="text-nowrap">
+                    <button class="btn btn-sm btn-outline-primary me-1"
+                            onclick="editSupplier(${supplier.supplier_id})">
+                        Edit
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger"
+                            onclick="deleteSupplier(${supplier.supplier_id})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+
+        const firstShown = startIndex + 1;
+        const lastShown = Math.min(startIndex + supplierPageSize, total);
+
+        count.textContent =
+            `Showing ${firstShown}–${lastShown} of ${total} supplier(s)`;
+    }
+
+    if (pageInfo) {
+        pageInfo.textContent = `Page ${currentSupplierPage} of ${totalPages}`;
+    }
+
+    if (prevButton) {
+        prevButton.disabled = currentSupplierPage === 1;
+    }
+
+    if (nextButton) {
+        nextButton.disabled = currentSupplierPage === totalPages;
+    }
+}
+
+function changeSupplierPage(direction) {
+    const totalPages = Math.max(
+        1,
+        Math.ceil(allSuppliers.length / supplierPageSize)
+    );
+
+    currentSupplierPage = Math.max(
+        1,
+        Math.min(currentSupplierPage + direction, totalPages)
+    );
+
+    renderSuppliers();
+}
+
+function changeSupplierPageSize() {
+    const selector = document.getElementById("supplierPageSize");
+
+    supplierPageSize = Number(selector.value) || 5;
+    currentSupplierPage = 1;
+
+    renderSuppliers();
+}
+
+
+let categoryReportData = [];
+let currentCategoryReportPage = 1;
+let categoryReportPageSize = 5;
+
+
+let lowStockReportData = [];
+let currentLowStockReportPage = 1;
+let lowStockReportPageSize = 5;
+
+
+async function loadReports() {
+    const categoryTable = document.getElementById("categoryReportTable");
+    const lowStockTable = document.getElementById("lowStockReportTable");
+    
+  if (!categoryTable || !lowStockTable) {
+    console.error("Missing report table:", {
+        categoryReportTable: !!categoryTable,
+        lowStockReportTable: !!lowStockTable
+    });
+    return;
+}
+    try {
+        const [movementResponse, categoryResponse, lowStockResponse] =
+            await Promise.all([
+                fetch(
+    `/api/reports/stock-movements${
+        document.getElementById("reportStartDate").value ||
+        document.getElementById("reportEndDate").value
+            ? `?${new URLSearchParams({
+                ...(document.getElementById("reportStartDate").value && {
+                    start_date: document.getElementById("reportStartDate").value
+                }),
+                ...(document.getElementById("reportEndDate").value && {
+                    end_date: document.getElementById("reportEndDate").value
+                })
+            })}`
+            : ""
+    }`
+),
+                fetch("/api/reports/inventory-by-category"),
+                fetch("/api/reports/low-stock")
+            ]);
+
+        if (!movementResponse.ok || !categoryResponse.ok || !lowStockResponse.ok) {
+            throw new Error("One or more reports could not be loaded.");
+        }
+
+        const [movement, categories, lowStock] = await Promise.all([
+            movementResponse.json(),
+            categoryResponse.json(),
+            lowStockResponse.json()
+        ]);
+
+        if (!movement.success || !categories.success || !lowStock.success) {
+            throw new Error("The server could not generate the reports.");
+        }
+
+        document.getElementById("reportStockIn").textContent =
+            movement.total_stock_in;
+
+        document.getElementById("reportStockOut").textContent =
+            movement.total_stock_out;
+
+        document.getElementById("reportNetMovement").textContent =
+            movement.net_stock_movement > 0
+                ? `+${movement.net_stock_movement}`
+                : movement.net_stock_movement;
+
+       
+categoryReportData = categories.report || [];
+currentCategoryReportPage = 1;
+renderCategoryReport();
+
+
+        
+lowStockReportData = lowStock.report || [];
+currentLowStockReportPage = 1;
+renderLowStockReport();
+
+
+    } catch (error) {
+        categoryTable.innerHTML =
+            '<tr><td colspan="4" class="text-danger">Failed to load category report.</td></tr>';
+
+        lowStockTable.innerHTML =
+            '<tr><td colspan="5" class="text-danger">Failed to load low-stock report.</td></tr>';
+
+        console.error("Reports error:", error);
+    }
+}
+
+
+function renderLowStockReport() {
+    const table = document.getElementById("lowStockReportTable");
+    const count = document.getElementById("lowStockReportCount");
+    const pageInfo = document.getElementById("lowStockReportPageInfo");
+    const prevButton = document.getElementById("lowStockReportPrevBtn");
+    const nextButton = document.getElementById("lowStockReportNextBtn");
+
+    const total = lowStockReportData.length;
+    const totalPages = Math.max(
+        1,
+        Math.ceil(total / lowStockReportPageSize)
+    );
+
+    currentLowStockReportPage = Math.min(
+        currentLowStockReportPage,
+        totalPages
+    );
+
+    const startIndex =
+        (currentLowStockReportPage - 1) * lowStockReportPageSize;
+
+    const pageItems = lowStockReportData.slice(
+        startIndex,
+        startIndex + lowStockReportPageSize
+    );
+
+    if (total === 0) {
+        table.innerHTML =
+            '<tr><td colspan="5" class="text-secondary">No low-stock products.</td></tr>';
+        count.textContent = "Showing 0 products";
+    } else {
+        table.innerHTML = pageItems.map(item => `
+            <tr>
+                <td>${escapeHTML(item.name)}</td>
+                <td>${escapeHTML(item.sku)}</td>
+                <td class="text-danger fw-bold">${item.quantity}</td>
+                <td>${item.reorder_level}</td>
+                <td>
+                    <span class="badge bg-danger">
+                        ${item.shortage} units
+                    </span>
+                </td>
+            </tr>
+        `).join("");
+
+        count.textContent =
+            `Showing ${startIndex + 1}–${Math.min(
+                startIndex + lowStockReportPageSize,
+                total
+            )} of ${total} products`;
+    }
+
+    pageInfo.textContent =
+        `Page ${currentLowStockReportPage} of ${totalPages}`;
+
+    prevButton.disabled = currentLowStockReportPage === 1;
+    nextButton.disabled = currentLowStockReportPage === totalPages;
+}
+
+function changeLowStockReportPage(direction) {
+    const totalPages = Math.max(
+        1,
+        Math.ceil(lowStockReportData.length / lowStockReportPageSize)
+    );
+
+    currentLowStockReportPage = Math.max(
+        1,
+        Math.min(currentLowStockReportPage + direction, totalPages)
+    );
+
+    renderLowStockReport();
+}
+
+function changeLowStockReportPageSize() {
+    lowStockReportPageSize = Number(
+        document.getElementById("lowStockReportPageSize").value
+    ) || 5;
+
+    currentLowStockReportPage = 1;
+    renderLowStockReport();
+}
+
+
+function renderCategoryReport() {
+    const table = document.getElementById("categoryReportTable");
+    const count = document.getElementById("categoryReportCount");
+    const pageInfo = document.getElementById("categoryReportPageInfo");
+    const prevButton = document.getElementById("categoryReportPrevBtn");
+    const nextButton = document.getElementById("categoryReportNextBtn");
+
+    const total = categoryReportData.length;
+    const totalPages = Math.max(
+        1,
+        Math.ceil(total / categoryReportPageSize)
+    );
+
+    currentCategoryReportPage = Math.min(
+        currentCategoryReportPage,
+        totalPages
+    );
+
+    const startIndex =
+        (currentCategoryReportPage - 1) * categoryReportPageSize;
+
+    const pageItems = categoryReportData.slice(
+        startIndex,
+        startIndex + categoryReportPageSize
+    );
+
+    if (total === 0) {
+        table.innerHTML =
+            '<tr><td colspan="4" class="text-secondary">No category data available.</td></tr>';
+        count.textContent = "Showing 0 categories";
+    } else {
+        table.innerHTML = pageItems.map(item => `
+            <tr>
+                <td>${escapeHTML(item.category)}</td>
+                <td>${item.product_count}</td>
+                <td>${item.total_units}</td>
+                <td>₹${Number(item.inventory_value).toLocaleString("en-IN", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                })}</td>
+            </tr>
+        `).join("");
+
+        count.textContent =
+            `Showing ${startIndex + 1}–${Math.min(
+                startIndex + categoryReportPageSize,
+                total
+            )} of ${total} categories`;
+    }
+
+    pageInfo.textContent =
+        `Page ${currentCategoryReportPage} of ${totalPages}`;
+
+    prevButton.disabled = currentCategoryReportPage === 1;
+    nextButton.disabled = currentCategoryReportPage === totalPages;
+}
+
+function changeCategoryReportPage(direction) {
+    const totalPages = Math.max(
+        1,
+        Math.ceil(categoryReportData.length / categoryReportPageSize)
+    );
+
+    currentCategoryReportPage = Math.max(
+        1,
+        Math.min(currentCategoryReportPage + direction, totalPages)
+    );
+
+    renderCategoryReport();
+}
+
+function changeCategoryReportPageSize() {
+    categoryReportPageSize = Number(
+        document.getElementById("categoryReportPageSize").value
+    ) || 5;
+
+    currentCategoryReportPage = 1;
+    renderCategoryReport();
+}
+
+function clearReportDates() {
+    document.getElementById("reportStartDate").value = "";
+    document.getElementById("reportEndDate").value = "";
+
+    loadReports();
+}
+
+async function exportCategoryReport() {
+    try {
+        const response = await fetch("/api/reports/inventory-by-category");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch category report.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error("Could not generate category report.");
+        }
+
+        const headers = [
+            "Category",
+            "Product Count",
+            "Total Units",
+            "Inventory Value (INR)"
+        ];
+
+        const rows = data.report.map(item => [
+            item.category,
+            item.product_count,
+            item.total_units,
+            item.inventory_value
+        ]);
+
+        const escapeCSV = value =>
+            `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+        const csvContent = [headers, ...rows]
+            .map(row => row.map(escapeCSV).join(","))
+            .join("\r\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csvContent],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "stocksphere_inventory_by_category.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        console.error("CSV export error:", error);
+        alert("Could not export the category report. Please try again.");
+    }
+}
+
+async function exportLowStockReport() {
+    try {
+        const response = await fetch("/api/reports/low-stock");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch low-stock report.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error("Could not generate low-stock report.");
+        }
+
+        const headers = [
+            "Product ID",
+            "Product Name",
+            "SKU",
+            "Category",
+            "Current Stock",
+            "Reorder Level",
+            "Shortage"
+        ];
+
+        const rows = data.report.map(item => [
+            item.product_id,
+            item.name,
+            item.sku,
+            item.category,
+            item.quantity,
+            item.reorder_level,
+            item.shortage
+        ]);
+
+        const escapeCSV = value =>
+            `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+        const csvContent = [headers, ...rows]
+            .map(row => row.map(escapeCSV).join(","))
+            .join("\r\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csvContent],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "stocksphere_low_stock_report.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        console.error("Low-stock CSV export error:", error);
+        alert("Could not export the low-stock report. Please try again.");
+    }
+}
+
+async function exportStockMovementsReport() {
+    try {
+        const startDate = document.getElementById("reportStartDate").value;
+        const endDate = document.getElementById("reportEndDate").value;
+
+        const params = new URLSearchParams();
+
+        if (startDate) params.set("start_date", startDate);
+        if (endDate) params.set("end_date", endDate);
+
+        const query = params.toString();
+        const endpoint = "/api/reports/stock-movements" +
+            (query ? `?${query}` : "");
+
+        const response = await fetch(endpoint);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch stock movements.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error("Could not generate stock movements report.");
+        }
+
+        const headers = [
+            "Start Date",
+            "End Date",
+            "Total Stock IN",
+            "Total Stock OUT",
+            "Net Stock Movement"
+        ];
+
+        const rows = [[
+            data.start_date || "All time",
+            data.end_date || "All time",
+            data.total_stock_in,
+            data.total_stock_out,
+            data.net_stock_movement
+        ]];
+
+        const escapeCSV = value =>
+            `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+        const csvContent = [headers, ...rows]
+            .map(row => row.map(escapeCSV).join(","))
+            .join("\r\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csvContent],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "stocksphere_stock_movements_report.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        console.error("Stock movements CSV export error:", error);
+        alert("Could not export the stock movements report. Please try again.");
+    }
+}
+
+function openStockTransactionModal(type) {
+    const form = document.getElementById("stockTransactionForm");
+    const message = document.getElementById("stockTransactionMessage");
+    const productSelect = document.getElementById("stockProduct");
+
+    form.reset();
+    message.className = "alert d-none";
+    message.textContent = "";
+
+    document.getElementById("stockTransactionType").value = type;
+
+    productSelect.innerHTML = '<option value="">Select a product</option>';
+
+    allProducts.forEach(product => {
+        const option = document.createElement("option");
+        option.value = product.product_id;
+        option.textContent = `${product.name} (${product.sku}) — Stock: ${product.quantity}`;
+        productSelect.appendChild(option);
+    });
+
+    document.getElementById("stockTransactionModalLabel").textContent =
+        type === "IN" ? "Record Stock IN" : "Record Stock OUT";
+
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("stockTransactionModal")
+    ).show();
+}
+
+
+document.getElementById("stockTransactionForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const message = document.getElementById("stockTransactionMessage");
+    const saveButton = document.getElementById("saveStockTransactionBtn");
+
+    const payload = {
+        product_id: Number(document.getElementById("stockProduct").value),
+        transaction_type: document.getElementById("stockTransactionType").value,
+        quantity: Number(document.getElementById("stockTransactionQuantity").value),
+        reference: document.getElementById("stockTransactionReference").value.trim() || null,
+        notes: document.getElementById("stockTransactionNotes").value.trim() || null
+    };
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+        const response = await fetch("/api/stock-transactions", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Could not save transaction.");
+        }
+
+        message.className = "alert alert-success";
+        message.textContent =
+            `Transaction saved! Remaining stock: ${data.transaction.remaining_stock}`;
+
+        await loadProducts();
+        await loadDashboardStats();
+        await loadStockTransactions();
+        
+
+        setTimeout(() => {
+            bootstrap.Modal.getOrCreateInstance(
+                document.getElementById("stockTransactionModal")
+            ).hide();
+        }, 1000);
+
+    } catch (error) {
+        message.className = "alert alert-danger";
+        message.textContent = error.message || "Could not save transaction.";
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Transaction";
+    }
+});
+
+
+let currentPage = 1;
+let currentPageProducts = [];
+let productsPerPage = 10;
+    function renderProducts(products) {
+    const table = document.getElementById("productTable");
+
+    currentPageProducts = products;
+    
+
+   productsPerPage =
+    Number(document.getElementById("productPageSize").value) || 5;
+
+    const totalProducts = products.length;
+    const totalPages = Math.max(1, Math.ceil(totalProducts / productsPerPage));
+
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    document.getElementById("productCount").textContent =
+    totalProducts === 0
+        ? "Showing 0 products"
+        : `Showing ${(currentPage - 1) * productsPerPage + 1}–${Math.min(
+            currentPage * productsPerPage,
+            totalProducts
+        )} of ${totalProducts} products`;
+    // Low-stock alert
+    const lowStockProducts = products.filter(
+        p => Number(p.quantity) <= Number(p.reorder_level)
+    );
+
+    const alertBanner = document.getElementById("lowStockAlert");
+    const alertMessage = document.getElementById("lowStockAlertMessage");
+
+    if (lowStockProducts.length > 0) {
+        const productNames = lowStockProducts.map(p => p.name).join(", ");
+
+        alertMessage.textContent =
+            `${lowStockProducts.length} product(s) need restocking: ${productNames}.`;
+
+        alertBanner.classList.remove("d-none");
+    } else {
+        alertBanner.classList.add("d-none");
+    }
+
+    // Empty results
+    if (totalProducts === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center text-secondary py-5">
+                    No products found.
+                </td>
+            </tr>`;
+
+        document.getElementById("productCount").textContent =
+    "Showing 0 products";
+            
+        document.getElementById("productPageInfo").textContent = "Page 1 of 1";
+document.getElementById("productPrevBtn").disabled = true;
+document.getElementById("productNextBtn").disabled = true;
+        return;
+    }
+
+    // Select products for the current page
+    const startIndex = (currentPage - 1) * productsPerPage;
+    const endIndex = Math.min(startIndex + productsPerPage, totalProducts);
+    const pageProducts = products.slice(startIndex, endIndex);
+
+    document.getElementById("productCount").textContent =
+    `Showing ${startIndex + 1}–${endIndex} of ${totalProducts} products`;
+
+document.getElementById("productPageInfo").textContent =
+    `Page ${currentPage} of ${totalPages}`;
+
+document.getElementById("productPrevBtn").disabled =
+    currentPage === 1;
+
+document.getElementById("productNextBtn").disabled =
+    currentPage === totalPages;
+
+    // Render current page
+    table.innerHTML = pageProducts.map(p => {
+        const isLow = Number(p.quantity) <= Number(p.reorder_level);
+
+        return `
+            <tr>
+                <td>
+                    <span class="text-primary fw-semibold">
+                        ${escapeHTML(p.sku)}
+                    </span>
+                </td>
+                <td class="fw-semibold">${escapeHTML(p.name)}</td>
+                <td>${escapeHTML(p.category || "Uncategorized")}</td>
+<td>${escapeHTML(p.supplier_name || "—")}</td>
+                <td>₹${Number(p.cost_price).toLocaleString("en-IN")}</td>
+                <td>₹${Number(p.selling_price).toLocaleString("en-IN")}</td>
+                <td class="${isLow ? 'text-danger fw-bold' : 'text-success'}">
+                    ${Number(p.quantity)}
+                    ${isLow ? '<i class="bi bi-exclamation-triangle-fill ms-1"></i>' : ''}
+                </td>
+                <td>
+                    <span class="stock-badge ${isLow ? "low-stock" : ""}">
+                        ${isLow ? "Low Stock" : "In Stock"}
+                    </span>
+                </td>
+                <td>
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-primary me-1"
+                        onclick="editProduct(${Number(p.product_id)})">
+                        <i class="bi bi-pencil-square"></i> Edit
+                    </button>
+                    
+${window.currentUserRole === "admin" ? `
+<button
+    type="button"
+    class="btn btn-sm btn-outline-danger"
+    onclick="deleteProduct(${Number(p.product_id)})">
+    <i class="bi bi-trash"></i> Delete
+</button>
+` : ""}
+
+                </td>
+            </tr>`;
+    }).join("");
+}
+
+
+function changeProductPage(direction) {
+    const productsPerPage =
+        Number(document.getElementById("productPageSize").value) || 5;
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(currentPageProducts.length / productsPerPage)
+    );
+
+    currentPage = Math.max(
+        1,
+        Math.min(currentPage + direction, totalPages)
+    );
+
+    renderProducts(currentPageProducts);
+}
+
+function changeProductPageSize() {
+    const selector = document.getElementById("productPageSize");
+
+    productsPerPage = Number(selector.value) || 5;
+    currentPage = 1;
+
+    renderProducts(currentPageProducts);
+}
+
+
+    function escapeHTML(value) {
+
+        return String(value).replace(/[&<>"']/g, char => ({
+
+            "&": "&amp;",
+
+            "<": "&lt;",
+
+            ">": "&gt;",
+
+            '"': "&quot;",
+
+            "'": "&#39;"
+
+        })[char]);
+
+    }
+
+
+
+    document.getElementById("searchInput").addEventListener("input", event => {
+
+        const term = event.target.value.toLowerCase().trim();
+
+
+
+        renderProducts(allProducts.filter(p =>
+
+            String(p.name).toLowerCase().includes(term) ||
+
+            String(p.sku).toLowerCase().includes(term) ||
+
+            String(p.category || "").toLowerCase().includes(term)
+
+        ));
+
+    });
+    function populateCategoryFilter() {
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    const selectedCategory = categoryFilter.value;
+
+    const categories = [...new Set(
+        allProducts
+            .map(p => String(p.category || "").trim())
+            .filter(category => category !== "")
+    )].sort();
+
+    categoryFilter.innerHTML = '<option value="">All Categories</option>';
+
+    categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+    });
+
+    if (categories.includes(selectedCategory)) {
+        categoryFilter.value = selectedCategory;
+    }
+}
+function filterProducts() {
+    const searchTerm = document.getElementById("searchInput").value
+        .toLowerCase().trim();
+
+    const selectedCategory =
+        document.getElementById("categoryFilter").value;
+
+    const selectedSupplier = document.getElementById("supplierFilter").value;
+
+    const selectedStock =
+        document.getElementById("stockFilter").value;
+
+    const sortOption =
+        document.getElementById("sortFilter").value;
+
+    let filteredProducts = allProducts.filter(p => {
+        const matchesSearch =
+            String(p.name || "").toLowerCase().includes(searchTerm) ||
+            String(p.sku || "").toLowerCase().includes(searchTerm) ||
+            String(p.category || "").toLowerCase().includes(searchTerm);
+
+        const matchesCategory =
+            !selectedCategory ||
+            String(p.category || "").trim() === selectedCategory;
+        
+        const matchesSupplier =
+    !selectedSupplier ||
+    Number(p.supplier_id) === Number(selectedSupplier);
+
+        const isLowStock =
+            Number(p.quantity) <= Number(p.reorder_level);
+
+        const matchesStock =
+            !selectedStock ||
+            (selectedStock === "low" && isLowStock) ||
+            (selectedStock === "available" && !isLowStock);
+
+        return matchesSearch &&
+       matchesCategory &&
+       matchesSupplier &&
+       matchesStock;
+    });
+
+    filteredProducts.sort((a, b) => {
+        switch (sortOption) {
+            case "name-asc":
+                return String(a.name || "").localeCompare(String(b.name || ""));
+
+            case "name-desc":
+                return String(b.name || "").localeCompare(String(a.name || ""));
+
+            case "quantity-asc":
+                return Number(a.quantity) - Number(b.quantity);
+
+            case "quantity-desc":
+                return Number(b.quantity) - Number(a.quantity);
+
+            case "price-asc":
+                return Number(a.selling_price) - Number(b.selling_price);
+
+            case "price-desc":
+                return Number(b.selling_price) - Number(a.selling_price);
+
+            case "newest":
+                return Number(b.product_id) - Number(a.product_id);
+
+            default:
+                return 0;
+        }
+    });
+
+   currentPage = 1;
+renderProducts(filteredProducts);
+}
+
+document.getElementById("searchInput").addEventListener("input", filterProducts);
+
+document.getElementById("categoryFilter").addEventListener("change", filterProducts);
+document.getElementById("supplierFilter").addEventListener(
+    "change",
+    filterProducts
+);
+document.getElementById("stockFilter").addEventListener("change", filterProducts);
+document.getElementById("sortFilter").addEventListener("change", filterProducts);
+
+async function deleteProduct(productId) {
+    const product = allProducts.find(
+        p => Number(p.product_id) === Number(productId)
+    );
+
+    if (!product) {
+        alert("Product not found.");
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to delete "${product.name}"?`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/products/${productId}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            alert(result.message || "Failed to delete product.");
+            return;
+        }
+
+        alert("Product deleted successfully!");
+
+        await loadProducts();
+
+    } catch (error) {
+        console.error("Delete error:", error);
+        alert("Could not delete product. Please check the server.");
+    }
+}
+
+
+async function editProduct(productId) {
+    const product = allProducts.find(
+        p => Number(p.product_id) === Number(productId)
+    );
+
+    if (!product) {
+        alert("Product not found. Please refresh the inventory.");
+        return;
+    }
+    editingProductId = product.product_id;
+
+    document.getElementById("productForm").reset();
+    document.getElementById("productFormMessage").className = "alert d-none";
+
+    document.getElementById("productSku").value = product.sku || "";
+    document.getElementById("productName").value = product.name || "";
+    document.getElementById("productCategory").value = product.category || "";
+    document.getElementById("productSupplier").value =
+    product.supplier_id ?? "";
+    document.getElementById("productDescription").value = product.description || "";
+    document.getElementById("productQuantity").value = product.quantity ?? 0;
+    document.getElementById("productCost").value = product.cost_price ?? 0;
+    document.getElementById("productSelling").value = product.selling_price ?? 0;
+    document.getElementById("productReorder").value = product.reorder_level ?? 0;
+
+    document.getElementById("saveProductBtn").innerHTML =
+    '<i class="bi bi-check2-circle me-1"></i> Update Product';
+    const modal = bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("productModal")
+    );
+
+    modal.show();
+}
+
+editingProductId = null;
+
+document.getElementById("saveProductBtn").innerHTML =
+    '<i class="bi bi-check2-circle me-1"></i> Save Product';
+function openProductModal() {
+
+    document.getElementById("productForm").reset();
+
+    document.getElementById("productFormMessage").className = "alert d-none";
+
+
+
+    const modal = bootstrap.Modal.getOrCreateInstance(
+
+        document.getElementById("productModal")
+
+    );
+
+    modal.show();
+
+}
+
+
+
+const productForm = document.getElementById("productForm");
+
+
+
+if (productForm) {
+
+productForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+
+
+    const form = event.currentTarget;
+
+    const saveButton = document.getElementById("saveProductBtn");
+
+    const message = document.getElementById("productFormMessage");
+
+
+
+    const product = {
+
+        sku: document.getElementById("productSku").value.trim(),
+
+        name: document.getElementById("productName").value.trim(),
+category: document.getElementById("productCategory").value,
+supplier_id: document.getElementById("productSupplier").value
+    ? Number(document.getElementById("productSupplier").value)
+    : null,
+description: document.getElementById("productDescription").value.trim(),
+        cost_price: Number(document.getElementById("productCost").value),
+
+        selling_price: Number(document.getElementById("productSelling").value),
+
+        quantity: Number(document.getElementById("productQuantity").value),
+
+        reorder_level: Number(document.getElementById("productReorder").value)
+
+    };
+
+
+
+    if (!product.sku || !product.name) {
+
+        message.className = "alert alert-warning";
+
+        message.textContent = "Please enter both SKU and product name.";
+
+        return;
+
+    }
+
+
+
+    if (
+
+        product.cost_price < 0 ||
+
+        product.selling_price < 0 ||
+
+        product.quantity < 0 ||
+
+        product.reorder_level < 0
+
+    ) {
+
+        message.className = "alert alert-warning";
+
+        message.textContent = "Prices and stock values cannot be negative.";
+
+        return;
+
+    }
+
+
+
+    saveButton.disabled = true;
+
+    saveButton.textContent = "Saving...";
+
+
+
+    try {
+
+        
+const isEditing = editingProductId !== null;
+
+const url = isEditing
+    ? `/api/products/${editingProductId}`
+    : "/api/products";
+
+const response = await fetch(url, {
+    method: isEditing ? "PUT" : "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(product)
+});
+
+
+
+        const result = await response.json();
+
+        console.log("Save product status:", response.status);
+
+        console.log("Save product response:", result);
+
+        if (!response.ok) {
+
+            throw new Error(
+
+                result.fields
+
+                    ? `${result.error} ${result.fields.join(", ")}`
+
+                    : result.error || "Could not save the product."
+
+            );
+
+        }
+
+
+
+        
+message.className = "alert alert-success";
+message.textContent = isEditing
+    ? "Product updated successfully!"
+    : "Product added successfully!";
+
+
+
+
+        await loadProducts();
+
+
+
+        
+setTimeout(() => {
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("productModal")
+    ).hide();
+
+    form.reset();
+    editingProductId = null;
+
+    const saveButton = document.getElementById("saveProductBtn");
+    saveButton.innerHTML =
+        '<i class="bi bi-check2-circle me-1"></i> Save Product';
+}, 900);
+
+
+
+    } catch (error) {
+
+        message.className = "alert alert-danger";
+
+        message.textContent = error.message || "Unable to connect to the server.";
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.innerHTML =
+
+            '<i class="bi bi-check2-circle me-1"></i> Save Product';
+
+    }
+
+});
+
+
+
+}
+
+// Load inventory after the page elements are available.
+// Check login before loading protected dashboard data.
+document.addEventListener("DOMContentLoaded", checkLoginStatus);
+
+async function loadDashboardStats() {
+    try {
+        const response = await fetch("/api/dashboard/stats");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error("Failed to load dashboard statistics");
+        }
+
+        document.getElementById("totalProducts").textContent =
+            data.total_products;
+
+        document.getElementById("totalUnits").textContent =
+            data.total_stock_units;
+
+        document.getElementById("lowStock").textContent =
+            data.low_stock_products;
+
+        document.getElementById("stockValue").textContent =
+            "₹" + Number(data.inventory_value).toLocaleString("en-IN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+    } catch (error) {
+        console.error("Dashboard statistics error:", error);
+    }
+}
+
+</script>
+
+<!-- Reports & Analytics Section -->
+<div class="container-fluid px-4 py-4" id="reportsSection">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Reports &amp; Analytics</h3>
+            <p class="text-secondary mb-0">
+                Understand your inventory performance.
+            </p>
+        </div>
+        <button class="btn btn-outline-primary rounded-3"
+                onclick="loadReports()">
+            <i class="bi bi-arrow-clockwise me-1"></i> Refresh Reports
+        </button>
+    </div>
+
+    
+<!-- Stock Movement Date Filters -->
+<div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="reportStartDate" class="form-label fw-semibold">
+                    Start Date
+                </label>
+                <input type="date"
+                       class="form-control"
+                       id="reportStartDate">
+            </div>
+
+            <div class="col-md-4">
+                <label for="reportEndDate" class="form-label fw-semibold">
+                    End Date
+                </label>
+                <input type="date"
+                       class="form-control"
+                       id="reportEndDate">
+            </div>
+
+            <div class="col-md-4 d-flex gap-2">
+                <button type="button"
+                        class="btn btn-primary rounded-3"
+                        onclick="loadReports()">
+                    Apply Dates
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline-secondary rounded-3"
+                        onclick="clearReportDates()">
+                    Clear
+                </button>
+                <button type="button"
+        class="btn btn-outline-success rounded-3"
+        onclick="exportStockMovementsReport()">
+    Export CSV
+</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+   
+<div class="row g-3 mb-2" id="stockMovementSummary">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Total Stock IN</p>
+                    <h3 class="fw-bold text-success" id="reportStockIn">—</h3>
+                    <small class="text-secondary">Units received</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Total Stock OUT</p>
+                    <h3 class="fw-bold text-danger" id="reportStockOut">—</h3>
+                    <small class="text-secondary">Units removed</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Net Stock Movement</p>
+                    <h3 class="fw-bold" id="reportNetMovement">—</h3>
+                    <small class="text-secondary">IN minus OUT</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+<div class="card border-0 shadow-sm rounded-4 mb-4" id="categoryReportCard">
+
+        <div class="card-header bg-white border-0 pt-2 px-4">
+            
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <h5 class="fw-bold mb-0">Inventory by Category</h5>
+    <button class="btn btn-sm btn-outline-success rounded-3"
+            onclick="exportCategoryReport()">
+        <i class="bi bi-download me-1"></i> Export CSV
+    </button>
+</div>
+
+        </div>
+        <div class="card-body px-4">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Products</th>
+                            <th>Total Units</th>
+                            <th>Inventory Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoryReportTable">
+                        <tr>
+                            <td colspan="4" class="text-secondary">
+                                Reports will load here.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+    <div class="text-secondary small" id="categoryReportCount">
+        Showing 0 category(ies)
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="text-secondary small" id="categoryReportPageInfo">
+            Page 1 of 1
+        </span>
+
+        <label for="categoryReportPageSize" class="small text-secondary">
+            Per page:
+        </label>
+
+        <select id="categoryReportPageSize"
+                class="form-select form-select-sm"
+                style="width: 80px;"
+                onchange="changeCategoryReportPageSize()">
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+        </select>
+
+        <button type="button"
+                id="categoryReportPrevBtn"
+                class="btn btn-sm btn-outline-primary"
+                onclick="changeCategoryReportPage(-1)"
+                disabled>
+            Previous
+        </button>
+
+        <button type="button"
+                id="categoryReportNextBtn"
+                class="btn btn-sm btn-outline-primary"
+                onclick="changeCategoryReportPage(1)"
+                disabled>
+            Next
+        </button>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white border-0 pt-4 px-4">
+           
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <h5 class="fw-bold mb-0">Low-Stock Products</h5>
+    <button class="btn btn-sm btn-outline-success rounded-3"
+            onclick="exportLowStockReport()">
+        <i class="bi bi-download me-1"></i> Export CSV
+    </button>
+</div>
+
+        </div>
+        <div class="card-body px-4">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Current Stock</th>
+                            <th>Reorder Level</th>
+                            <th>Shortage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lowStockReportTable">
+                        <tr>
+                            <td colspan="5" class="text-secondary">
+                                Reports will load here.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+    <div class="text-secondary small" id="lowStockReportCount">
+        Showing 0 products
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="text-secondary small" id="lowStockReportPageInfo">
+            Page 1 of 1
+        </span>
+
+        <label for="lowStockReportPageSize" class="small text-secondary">
+            Per page:
+        </label>
+
+        <select id="lowStockReportPageSize"
+                class="form-select form-select-sm"
+                style="width: 80px;"
+                onchange="changeLowStockReportPageSize()">
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+        </select>
+
+        <button type="button"
+                id="lowStockReportPrevBtn"
+                class="btn btn-sm btn-outline-primary"
+                onclick="changeLowStockReportPage(-1)"
+                disabled>
+            Previous
+        </button>
+
+        <button type="button"
+                id="lowStockReportNextBtn"
+                class="btn btn-sm btn-outline-primary"
+                onclick="changeLowStockReportPage(1)"
+                disabled>
+            Next
+        </button>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+<script>
+    loadReports();
+</script>
+
+<script>
+function openSupplierModal() {
+    document.getElementById("supplierForm").reset();
+    document.getElementById("supplierId").value = "";
+
+    document.getElementById("supplierModalLabel").textContent = "Add Supplier";
+    document.getElementById("saveSupplierBtn").textContent = "Save Supplier";
+
+    const modal = bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("supplierModal")
+    );
+
+    modal.show();
+}
+</script>
+<script>
+function editSupplier(supplierId) {
+    const supplier = allSuppliers.find(
+        item => item.supplier_id === supplierId
+    );
+
+    if (!supplier) {
+        alert("Supplier not found.");
+        return;
+    }
+
+    document.getElementById("supplierId").value = supplier.supplier_id;
+    document.getElementById("supplierName").value = supplier.name || "";
+    document.getElementById("supplierContact").value = supplier.contact_person || "";
+    document.getElementById("supplierEmail").value = supplier.email || "";
+    document.getElementById("supplierPhone").value = supplier.phone || "";
+    document.getElementById("supplierAddress").value = supplier.address || "";
+
+    document.getElementById("supplierModalLabel").textContent = "Edit Supplier";
+    document.getElementById("saveSupplierBtn").textContent = "Update Supplier";
+
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("supplierModal")
+    ).show();
+}
+</script>
+<script>
+async function deleteSupplier(supplierId) {
+    const supplier = allSuppliers.find(
+        item => item.supplier_id === supplierId
+    );
+
+    if (!supplier) {
+        alert("Supplier not found.");
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to delete "${supplier.name}"?`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/suppliers/${supplierId}`, {
+            method: "DELETE"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.message || "Failed to delete supplier.");
+            return;
+        }
+
+        alert("Supplier deleted successfully!");
+        await loadSuppliers();
+
+    } catch (error) {
+        console.error("Delete supplier error:", error);
+        alert("Unable to delete supplier. Please try again.");
+    }
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const supplierForm = document.getElementById("supplierForm");
+
+    if (!supplierForm) {
+        console.error("Supplier form not found.");
+        return;
+    }
+
+    supplierForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const saveButton = document.getElementById("saveSupplierBtn");
+        saveButton.disabled = true;
+
+        const supplierData = {
+            name: document.getElementById("supplierName").value.trim(),
+            contact_person: document.getElementById("supplierContact").value.trim(),
+            email: document.getElementById("supplierEmail").value.trim(),
+            phone: document.getElementById("supplierPhone").value.trim(),
+            address: document.getElementById("supplierAddress").value.trim()
+        };
+
+        try {
+            const supplierId = document.getElementById("supplierId").value;
+
+const url = supplierId
+    ? `/api/suppliers/${supplierId}`
+    : "/api/suppliers";
+
+const method = supplierId ? "PUT" : "POST";
+
+const response = await fetch(url, {
+    method: method,
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(supplierData)
+});
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                alert(result.message || "Failed to save supplier.");
+                return;
+            }
+
+            alert("Supplier saved successfully!");
+
+            bootstrap.Modal.getOrCreateInstance(
+                document.getElementById("supplierModal")
+            ).hide();
+
+            await loadSuppliers();
+
+        } catch (error) {
+            console.error("Save supplier error:", error);
+            alert("Unable to save supplier. Please check your connection.");
+        } finally {
+            saveButton.disabled = false;
+        }
+    });
+});
+</script>
+
+<!-- Supplier Add/Edit Modal -->
+<div class="modal fade" id="supplierModal" tabindex="-1"
+     aria-labelledby="supplierModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="supplierModalLabel">
+                    Add Supplier
+                </h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="supplierForm">
+                    <input type="hidden" id="supplierId">
+
+                    <div class="mb-3">
+                        <label for="supplierName" class="form-label">
+                            Supplier Name *
+                        </label>
+                        <input type="text" class="form-control"
+                               id="supplierName" required maxlength="150">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="supplierContact" class="form-label">
+                            Contact Person
+                        </label>
+                        <input type="text" class="form-control"
+                               id="supplierContact" maxlength="100">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="supplierEmail" class="form-label">
+                            Email
+                        </label>
+                        <input type="email" class="form-control"
+                               id="supplierEmail" maxlength="120">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="supplierPhone" class="form-label">
+                            Phone
+                        </label>
+                        <input type="text" class="form-control"
+                               id="supplierPhone" maxlength="30">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="supplierAddress" class="form-label">
+                            Address
+                        </label>
+                        <textarea class="form-control" id="supplierAddress"
+                                  rows="2"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary"
+                                id="saveSupplierBtn">
+                            Save Supplier
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- End Supplier Modal -->
+
+</div>
+<!-- End Main Dashboard -->
+
+</body>
+</html>
